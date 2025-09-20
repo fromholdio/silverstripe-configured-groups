@@ -2,17 +2,17 @@
 
 namespace Fromholdio\ConfiguredGroups;
 
+use SilverStripe\Core\Extension;
+use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\ReadonlyField;
-use SilverStripe\ORM\ArrayList;
-use SilverStripe\ORM\DataExtension;
-use SilverStripe\ORM\ValidationResult;
+use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Security\Group;
 use SilverStripe\Security\Permission;
 use SilverStripe\Security\Security;
 
-class ConfiguredGroups extends DataExtension
+class ConfiguredGroups extends Extension
 {
     private static $configured_groups;
 
@@ -20,7 +20,7 @@ class ConfiguredGroups extends DataExtension
     private static $is_configured_root_groups_only = false;
 
 
-    public function requireDefaultRecords()
+    public function onRequireDefaultRecords(): void
     {
         $config = $this->getOwner()->getConfiguredGroupsConfig();
         if (empty($config)) return;
